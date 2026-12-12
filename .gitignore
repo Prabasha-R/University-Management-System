@@ -1,0 +1,10 @@
+target/
+*.class
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Keep the database out of Git if it contains real student data
+data/*.db
+data/*.sqlite
