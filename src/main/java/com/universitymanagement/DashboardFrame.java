@@ -65,7 +65,7 @@ public class DashboardFrame extends JFrame {
 
     public DashboardFrame(String username) {
 
-        setTitle("UniGold | University Management System");
+        setTitle("University Management System | University Management System");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(1120, 720));
         setSize(1280, 800);
