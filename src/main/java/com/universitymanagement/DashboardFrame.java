@@ -82,7 +82,7 @@ public class DashboardFrame extends JFrame {
         sidebar.setBorder(new EmptyBorder(24, 15, 20, 15));
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
 
-        JLabel brand = new JLabel("  U N I G O L D");
+        JLabel brand = new JLabel("  U N I M A N A G E R");
         brand.setForeground(Theme.GOLD);
         brand.setFont(Theme.font(19, true));
         sidebar.add(brand);
