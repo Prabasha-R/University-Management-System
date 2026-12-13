@@ -166,7 +166,7 @@ public class DashboardFrame extends JFrame {
         b.setMaximumSize(new Dimension(200, 42));
         b.setHorizontalAlignment(SwingConstants.LEFT);
         b.setFont(Theme.font(13, true));
-        b.setForeground(Color.white);
+        b.setForeground(Color.red);
         b.setBackground(Theme.PANEL_2);
         b.setOpaque(true);
         b.setContentAreaFilled(true);
