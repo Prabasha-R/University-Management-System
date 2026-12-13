@@ -4,10 +4,11 @@ package com.universitymanagement;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
-
 import java.sql.*;
 
 public class DashboardFrame extends JFrame {
+
+    private JButton activeButton = null;
 
     private final CardLayout cards = new CardLayout();
     private final JPanel content = new JPanel(cards);
@@ -156,6 +157,8 @@ public class DashboardFrame extends JFrame {
     // ================= NAVIGATION =================
 
     private void addNav(JPanel sidebar, String label, String key) {
+        
+        
 
         JButton b = new JButton(label);
 
@@ -163,22 +166,53 @@ public class DashboardFrame extends JFrame {
         b.setMaximumSize(new Dimension(200, 42));
         b.setHorizontalAlignment(SwingConstants.LEFT);
         b.setFont(Theme.font(13, true));
-        b.setForeground(Theme.TEXT);
-        b.setBackground(Theme.PANEL);
+        b.setForeground(Color.white);
+        b.setBackground(Theme.PANEL_2);
+        b.setOpaque(true);
+        b.setContentAreaFilled(true);
+        b.setBorderPainted(false);
         b.setFocusPainted(false);
         b.setBorder(BorderFactory.createEmptyBorder(10, 13, 10, 8));
         b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        b.addMouseListener(new java.awt.event.MouseAdapter() {
 
-        b.addActionListener(e -> {
+    @Override
+    public void mouseEntered(java.awt.event.MouseEvent e) {
+        b.setBackground(Theme.GOLD);
+        b.setForeground(Color.BLACK);
+    }
 
-            cards.show(content, key);
+   @Override
+    public void mouseExited(java.awt.event.MouseEvent e) {
+    if (activeButton == b) {
+        b.setBackground(Theme.GOLD);
+        b.setForeground(Color.BLACK);
+    } else {
+        b.setBackground(Theme.PANEL_2);
+        b.setForeground(Color.WHITE);
+    }
+}
 
-            // Refresh dashboard when Overview is opened
-            if (key.equals("Dashboard")) {
-                homePanel.refreshStats();
-            }
+});
 
-        });
+       b.addActionListener(e -> {
+
+    if (activeButton != null) {
+        activeButton.setBackground(Theme.PANEL_2);
+        activeButton.setForeground(Color.WHITE);
+    }
+
+    activeButton = b;
+
+    b.setBackground(Theme.GOLD);
+    b.setForeground(Color.BLACK);
+
+    cards.show(content, key);
+
+    if (key.equals("Dashboard")) {
+        homePanel.refreshStats();
+    }
+});
 
         sidebar.add(b);
         sidebar.add(Box.createVerticalStrut(4));
