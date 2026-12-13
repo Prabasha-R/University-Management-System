@@ -262,23 +262,23 @@ public class DashboardFrame extends JFrame {
 
             // ================= REFRESH BUTTON =================
 
-            JButton refreshButton = new JButton("Refresh");
+            // JButton refreshButton = new JButton("Refresh");
 
-            refreshButton.setForeground(Theme.BG);
-            refreshButton.setBackground(Theme.GOLD);
-            refreshButton.setFont(Theme.font(12, true));
-            refreshButton.setFocusPainted(false);
-            refreshButton.setBorderPainted(false);
-            refreshButton.setCursor(
-                Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
-            );
+            // refreshButton.setForeground(Theme.BG);
+            // refreshButton.setBackground(Theme.GOLD);
+            // refreshButton.setFont(Theme.font(12, true));
+            // refreshButton.setFocusPainted(false);
+            // refreshButton.setBorderPainted(false);
+            // refreshButton.setCursor(
+            //     Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+            // );
 
-            refreshButton.addActionListener(e -> refreshStats());
+            // refreshButton.addActionListener(e -> refreshStats());
 
-            head.add(heading, BorderLayout.CENTER);
-            head.add(refreshButton, BorderLayout.EAST);
+            // head.add(heading, BorderLayout.CENTER);
+            // head.add(refreshButton, BorderLayout.EAST);
 
-            add(head, BorderLayout.NORTH);
+            // add(head, BorderLayout.NORTH);
 
             // ================= STATISTICS =================
 
