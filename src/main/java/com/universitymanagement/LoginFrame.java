@@ -1,4 +1,12 @@
+package com.universitymanagement;
 
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import java.awt.*;
+
+public class LoginFrame extends JFrame {
+    private final JTextField username = new JTextField("", 18);
+    private final JPasswordField password = new JPasswordField("", 18);
 
     public LoginFrame() {
         setTitle("University-Management-System | Secure Login");
